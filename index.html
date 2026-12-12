@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استمارات المتابعة وفق الموجهات الاسترشادية | تعليم الرياض</title>
+    
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- تحميل خطوط بديلة متناسقة في حال عدم توفر خط Sakkal Majalla محلياً -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        turquoise: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#006d77',
+                            800: '#0a535b',
+                            900: '#06373d',
+                        },
+                        moeBlue: '#164863',
+                        moeGreen: '#38b27b',
+                        goldAccent: {
+                            100: '#fef9c3',
+                            300: '#fde047',
+                            500: '#d4af37',
+                            600: '#b59226',
+                        }
+                    },
+                    fontFamily: {
+                        majalla: ["'Sakkal Majalla'", "'Amiri'", "'Tajawal'", "sans-serif"],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* تطبيق خط Sakkal Majalla كخط أساسي مع تحسين وضوح الحروف */
+        body {
+            font-family: 'Sakkal Majalla', 'Amiri', 'Tajawal', sans-serif;
+            background-color: #f6f9f9;
+            color: #1e293b;
+            /* نقش هندسي إسلامي/سعودي هادئ جداً في الخلفية */
+            background-image: radial-gradient(#006d7712 1px, transparent 1px), radial-gradient(#d4af3712 1px, #f6f9f9 1px);
+            background-size: 36px 36px;
+            background-position: 0 0, 18px 18px;
+        }
+
+        /* تدرج الترويسة التركوازية الأنيق */
+        .header-gradient {
+            background: linear-gradient(135deg, #005b64 0%, #006d77 45%, #0e8388 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* زخرفة هندسية خفيفة داخل الترويسة */
+        .header-pattern {
+            position: absolute;
+            inset: 0;
+            opacity: 0.07;
+            background-image: repeating-linear-gradient(45deg, #ffffff 0, #ffffff 1px, transparent 0, transparent 50%);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+
+        /* تأثيرات البطاقة التفاعلية */
+        .form-card {
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            border: 1px solid rgba(0, 109, 119, 0.12);
+        }
+
+        .form-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 20px 30px -10px rgba(0, 109, 119, 0.16);
+            border-color: #0d9488;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- 1. الترويسة التركوازية -->
+    <header class="header-gradient text-white shadow-lg border-b-4 border-goldAccent-500">
+        <div class="header-pattern"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-6 relative z-10">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-5">
+                
+                <!-- اليمين: شعار وزارة التعليم المدمج مباشرة بأعلى دقة ونقاء بصري -->
+                <div class="flex items-center">
+                    <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-2xl overflow-hidden shadow-lg border-2 border-white/25 shrink-0 transition-transform duration-300 hover:scale-105">
+                        <svg viewBox="0 0 300 300" class="w-full h-full block" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="شعار وزارة التعليم">
+                            <defs>
+                                <linearGradient id="headerMoeBgGrad" x1="0%" y1="15%" x2="100%" y2="85%">
+                                    <stop offset="0%" stop-color="#2b77b3"/>
+                                    <stop offset="50%" stop-color="#348e8e"/>
+                                    <stop offset="100%" stop-color="#3da369"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="300" height="300" fill="url(#headerMoeBgGrad)"/>
+                            
+                            <!-- نقاط الكتاب المفتوح / الأفق الأبيض بدقة متناهية -->
+                            <g fill="#ffffff">
+                                <!-- الصف العلوي الأيسر (5 نقاط متدرجة) -->
+                                <circle cx="62" cy="92" r="5.6"/>
+                                <circle cx="80" cy="93.5" r="5.3"/>
+                                <circle cx="98" cy="96" r="5.0"/>
+                                <circle cx="116" cy="100" r="4.6"/>
+                                <circle cx="134" cy="106" r="4.2"/>
+                                <!-- الصف العلوي الأيمن (5 نقاط متدرجة) -->
+                                <circle cx="238" cy="92" r="5.6"/>
+                                <circle cx="220" cy="93.5" r="5.3"/>
+                                <circle cx="202" cy="96" r="5.0"/>
+                                <circle cx="184" cy="100" r="4.6"/>
+                                <circle cx="166" cy="106" r="4.2"/>
+
+                                <!-- الصف الأوسط الأيسر -->
+                                <circle cx="58" cy="110" r="5.6"/>
+                                <circle cx="76" cy="111.5" r="5.3"/>
+                                <circle cx="94" cy="114" r="5.0"/>
+                                <circle cx="112" cy="118" r="4.6"/>
+                                <circle cx="130" cy="124" r="4.2"/>
+                                <!-- الصف الأوسط الأيمن -->
+                                <circle cx="242" cy="110" r="5.6"/>
+                                <circle cx="224" cy="111.5" r="5.3"/>
+                                <circle cx="206" cy="114" r="5.0"/>
+                                <circle cx="188" cy="118" r="4.6"/>
+                                <circle cx="170" cy="124" r="4.2"/>
+
+                                <!-- الصف السفلي الأيسر -->
+                                <circle cx="55" cy="128" r="5.6"/>
+                                <circle cx="73" cy="129.5" r="5.3"/>
+                                <circle cx="91" cy="132" r="5.0"/>
+                                <circle cx="109" cy="136" r="4.6"/>
+                                <circle cx="127" cy="142" r="4.2"/>
+                                <!-- الصف السفلي الأيمن -->
+                                <circle cx="245" cy="128" r="5.6"/>
+                                <circle cx="227" cy="129.5" r="5.3"/>
+                                <circle cx="209" cy="132" r="5.0"/>
+                                <circle cx="191" cy="136" r="4.6"/>
+                                <circle cx="173" cy="142" r="4.2"/>
+
+                                <!-- نقطة الارتكاز الوسطى -->
+                                <circle cx="150" cy="151" r="4.5"/>
+                            </g>
+
+                            <!-- النص العربي: وزارة التعليم -->
+                            <text x="150" y="196" text-anchor="middle" fill="#ffffff" font-family="'Tajawal', sans-serif" font-weight="800" font-size="33">وزارة التعليم</text>
+                            <!-- النص الإنجليزي: Ministry of Education -->
+                            <text x="150" y="226" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI', Arial, sans-serif" font-weight="400" font-size="19.5" letter-spacing="0.6">Ministry of Education</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- اليسار: التسلسل الإداري بخط صغير وواضح مرتب عمودياً -->
+                <div class="text-center sm:text-left bg-white/10 backdrop-blur-sm px-5 py-3 rounded-2xl border border-white/15 shadow-inner">
+                    <p class="text-lg sm:text-xl font-bold text-white leading-tight">
+                        الإدارة العامة للتعليم بمنطقة الرياض
+                    </p>
+                    <p class="text-base sm:text-lg text-turquoise-100 leading-tight mt-0.5">
+                        الشؤون التعليمية
+                    </p>
+                    <p class="text-base sm:text-lg text-turquoise-100 leading-tight mt-0.5">
+                        الإدارة المدرسية
+                    </p>
+                    <p class="text-base sm:text-lg font-bold text-goldAccent-300 leading-tight mt-1 pt-1 border-t border-white/15">
+                        اللجنة الإشرافية على الفرق التنفيذية بالرياض / بنات
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- 2. العنوان الجانبي أسفل الترويسة + أدوات التفاعل والمشاركة -->
+        <section class="bg-white rounded-2xl shadow-sm border border-turquoise-700/15 p-5 sm:p-6 mb-8">
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                
+                <!-- العنوان الجانبي مع لمسة تصميمية -->
+                <div class="flex items-start sm:items-center gap-3.5">
+                    <div class="w-2 h-12 rounded-full bg-gradient-to-b from-turquoise-700 to-goldAccent-500 shrink-0 mt-1 sm:mt-0"></div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <h1 class="text-2xl sm:text-3xl font-bold text-turquoise-800 leading-tight">
+                                استمارات المتابعة وفق الموجهات الاسترشادية
+                            </h1>
+                            <span id="counterBadge" class="inline-flex items-center px-3 py-0.5 rounded-full text-base font-bold bg-turquoise-50 text-turquoise-700 border border-turquoise-200">
+                                8 استمارات
+                            </span>
+                        </div>
+                        <p class="text-slate-500 text-lg sm:text-xl mt-0.5">
+                            اختر الاستمارة المطلوبة للوصول المباشر إلى مجلد الشواهد في Google Drive
+                        </p>
+                    </div>
+                </div>
+
+                <!-- أدوات البحث والمشاركة السريعة -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <!-- شريط بحث وتصفية تفاعلي -->
+                    <div class="relative flex-grow sm:w-72">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            placeholder="ابحث عن استمارة أو مسمى..." 
+                            class="w-full pr-10 pl-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:border-turquoise-700 focus:ring-2 focus:ring-turquoise-700/20 outline-none text-lg transition"
+                        >
+                        <svg class="w-5 h-5 text-slate-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. الشبكة الرئيسية (8 أقسام / بطاقات) -->
+        <!-- تظهر 3 بطاقات في الصف على الكمبيوتر (lg:grid-cols-3) وبطاقتين على التابلت (md:grid-cols-2) وبطاقة واحدة على الجوال (grid-cols-1) -->
+        <section id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
+            <!-- يتم توليد البطاقات الثمانية بدقة وترتيب عبر JavaScript -->
+        </section>
+
+        <!-- رسالة في حال عدم وجود نتائج بحث -->
+        <div id="emptyState" class="hidden text-center py-14 bg-white rounded-2xl border border-dashed border-slate-300">
+            <p class="text-2xl font-bold text-slate-600 mb-2">لا توجد استمارة مطابقة لعبارة البحث</p>
+            <button onclick="resetSearch()" class="px-5 py-2 rounded-xl bg-turquoise-50 text-turquoise-700 font-bold text-lg hover:bg-turquoise-100 transition">
+                عرض جميع الاستمارات (8)
+            </button>
+        </div>
+
+    </main>
+
+    <!-- تذييل الصفحة (Footer) -->
+    <footer class="bg-white border-t border-slate-200/80 py-5 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 text-slate-500 text-lg">
+            <p class="font-bold text-turquoise-800">
+                الإدارة العامة للتعليم بمنطقة الرياض - الإدارة المدرسية
+            </p>
+            <p>
+                اللجنة الإشرافية على الفرق التنفيذية بالرياض / بنات
+            </p>
+        </div>
+    </footer>
+
+    <!-- إشعار Toast أنيق عند النسخ أو المشاركة -->
+    <div id="toastContainer" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none"></div>
+
+    <script>
+        // مصفوفة البيانات المرتبة بدقة حسب المطلوب مع أيقونة مخصصة لكل دور
+        const formsData = [
+            {
+                id: 1,
+                badge: "الاستمارة الأولى",
+                title: "رئيس النطاق",
+                iconType: "leader",
+                driveUrl: "https://drive.google.com/drive/folders/1z__jRpp_7q8Q45PYKJKJIAGWn5C5TRJh"
+            },
+            {
+                id: 2,
+                badge: "الاستمارة الثانية",
+                title: "مساعد رئيس النطاق",
+                iconType: "deputy",
+                driveUrl: "https://drive.google.com/drive/folders/1FzK-QJQ6LqNieKVTJmGb4FWfVzMYqprP"
+            },
+            {
+                id: 3,
+                badge: "الاستمارة الثالثة",
+                title: "عضو الفريق التنفيذي",
+                iconType: "team",
+                driveUrl: "https://drive.google.com/drive/folders/1hO1uezT9RTUVhULk16d_ZUVRoS8EvJ8L"
+            },
+            {
+                id: 4,
+                badge: "الاستمارة الرابعة",
+                title: "أخصائي الإدارة المدرسية",
+                iconType: "schoolAdmin",
+                driveUrl: "https://drive.google.com/drive/folders/1Hmu9akGVQGv4boYzjS86WMld2THstvkg"
+            },
+            {
+                id: 5,
+                badge: "الاستمارة الخامسة",
+                title: "أخصائي نواتج التعلم",
+                iconType: "outcomes",
+                driveUrl: "https://drive.google.com/drive/folders/1MjZyUvMGB8m-LlSZ8o_1TOf377MsucDW"
+            },
+            {
+                id: 6,
+                badge: "الاستمارة السادسة",
+                title: "أخصائي التوجيه الطلابي",
+                iconType: "guidance",
+                driveUrl: "https://drive.google.com/drive/folders/1cmBNRbDbXxQlFuVUPszZPGycLgRcPeEI"
+            },
+            {
+                id: 7,
+                badge: "الاستمارة السابعة",
+                title: "أخصائي النشاط الطلابي",
+                iconType: "activity",
+                driveUrl: "https://drive.google.com/drive/folders/1sOcOFAEp3TjfHvTzVxh_inrL7775tQLV"
+            },
+            {
+                id: 8,
+                badge: "الاستمارة الثامنة",
+                title: "مقدم خدمات دعم التميز المدرسي",
+                iconType: "excellence",
+                driveUrl: "https://drive.google.com/drive/folders/1WpkG1J7jbYcrmmQaAIW2p0Ym7x4cuF8t"
+            }
+        ];
+
+        const cardsGrid = document.getElementById('cardsGrid');
+        const searchInput = document.getElementById('searchInput');
+        const emptyState = document.getElementById('emptyState');
+        const counterBadge = document.getElementById('counterBadge');
+
+        // دالة توليد أيقونة SVG مخصصة ومبتكرة لكل استمارة بمعرفات تدرج فريدة ومضمونة الظهور
+        function getRoleIconSVG(type) {
+            const icons = {
+                // 1. رئيس النطاق: الهيكل التنظيمي للقيادة والإشراف (قمة الهرم القيادي متصلة بثلاث وحدات إشرافية مع نجمة تميز ذهبية)
+                leader: `
+                    <svg class="w-16 h-16 block" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="iconGradLeader1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0d9488"/>
+                                <stop offset="100%" stop-color="#0f766e"/>
+                            </linearGradient>
+                            <linearGradient id="iconGoldLeader1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f59e0b"/>
+                                <stop offset="100%" stop-color="#d97706"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="32" cy="32" r="26" fill="#ccfbf1" opacity="0.75"/>
+                        <!-- خطوط الربط الهيكلية -->
+                        <path d="M32 29V37M16 37H48M16 37V44M32 37V44M48 37V44" stroke="url(#iconGradLeader1)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <!-- نجمة التميز الذهبية في القمة -->
+                        <path d="M32 5L33.8 8.7L37.9 9.3L34.9 12.1L35.6 16.1L32 14.2L28.4 16.1L29.1 12.1L26.1 9.3L30.2 8.7L32 5Z" fill="url(#iconGoldLeader1)" stroke="#0f766e" stroke-width="1.2" stroke-linejoin="round"/>
+                        <!-- قمة الهرم القيادي (رئيس النطاق) -->
+                        <rect x="20" y="18" width="24" height="11" rx="3.5" fill="url(#iconGradLeader1)" stroke="#ffffff" stroke-width="1.5"/>
+                        <line x1="25" y1="23.5" x2="39" y2="23.5" stroke="#fde047" stroke-width="2.2" stroke-linecap="round"/>
+                        <!-- الوحدات الإشرافية الثلاث في الأسفل -->
+                        <rect x="9" y="44" width="14" height="10" rx="3" fill="#ffffff" stroke="url(#iconGradLeader1)" stroke-width="2.3"/>
+                        <circle cx="16" cy="49" r="2" fill="url(#iconGoldLeader1)"/>
+                        <rect x="25" y="44" width="14" height="10" rx="3" fill="url(#iconGradLeader1)" stroke="#0f766e" stroke-width="1.5"/>
+                        <circle cx="32" cy="49" r="2" fill="#fde047"/>
+                        <rect x="41" y="44" width="14" height="10" rx="3" fill="#ffffff" stroke="url(#iconGradLeader1)" stroke-width="2.3"/>
+                        <circle cx="48" cy="49" r="2" fill="url(#iconGoldLeader1)"/>
+                    </svg>
+                `,
+                // 2. مساعد رئيس النطاق: درع المساندة والتنسيق القيادي
+                deputy: `
+                    <svg class="w-16 h-16 block" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="iconGradDeputy2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0d9488"/>
+                                <stop offset="100%" stop-color="#0f766e"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="34" cy="32" r="23" fill="#ccfbf1"/>
+                        <path d="M32 10L49 17V31C49 42.5 41.7 51.4 32 55C22.3 51.4 15 42.5 15 31V17L32 10Z" fill="white" stroke="url(#iconGradDeputy2)" stroke-width="2.6" stroke-linejoin="round"/>
+                        <path d="M32 16L43 20.5V30.5C43 38.5 38.2 44.8 32 47.6C25.8 44.8 21 38.5 21 30.5V20.5L32 16Z" fill="#f0fdfa" stroke="#14b8a6" stroke-width="1.8"/>
+                        <path d="M26.5 31.5L30.5 35.5L38 27" stroke="#d97706" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                `,
+                // 3. عضو الفريق التنفيذي: فريق العمل والتنفيذ المشترك
+                team: `
+                    <svg class="w-16 h-16 block" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="iconGradTeam3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0d9488"/>
+                                <stop offset="100%" stop-color="#0f766e"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="11" y="11" width="42" height="42" rx="14" fill="#ccfbf1"/>
+                        <circle cx="44" cy="25" r="5" fill="#fde047" stroke="url(#iconGradTeam3)" stroke-width="2.2"/>
+                        <path d="M38 43C38 38.5 40.7 35 44 35C47.3 35 50 38.5 50 43" stroke="url(#iconGradTeam3)" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="20" cy="25" r="5" fill="#fde047" stroke="url(#iconGradTeam3)" stroke-width="2.2"/>
+                        <path d="M14 43C14 38.5 16.7 35 20 35C23.3 35 26 38.5 26 43" stroke="url(#iconGradTeam3)" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="32" cy="22" r="6.5" fill="white" stroke="url(#iconGradTeam3)" stroke-width="2.5"/>
+                        <path d="M21 47C21 40.9 25.9 36 32 36C38.1 36 43 40.9 43 47" fill="white" stroke="url(#iconGradTeam3)" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                `,
+                // 4. أخصائي الإدارة المدرسية: مبنى المدرسة والتنظيم الإداري
+                schoolAdmin: `
+                    <svg class="w-16 h-16 block" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="iconGradSchool4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0d9488"/>
+                                <stop offset="100%" stop-color="#0f766e"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="32" cy="34" r="23" fill="#ccfbf1"/>
+                        <path d="M32 10V18" stroke="url(#iconGradSchool4)" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M32 10L41 13L32 16" fill="#d97706" stroke="#0f766e" stroke-width="1.8" stroke-linejoin="round"/>
+                        <path d="M12 28L32 17L52 28V50H12V28Z" fill="white" stroke="url(#iconGradSchool4)" stroke-width="2.5" stroke-linejoin="round"/>
+                        <rect x="27" y="37" width="10" height="13" rx="1.5" fill="#fde047" stroke="#0f766e" stroke-width="2.2"/>
+                        <circle cx="32" cy="28" r="3.5" fill="#14b8a6" stroke="#0f766e" stroke-width="2"/>
+                        <line x1="9" y1="50" x2="55" y2="50" stroke="url(#iconGradSchool4)" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                `,
+                // 5. أخصائي نواتج التعلم: مؤشر نمو التحصيل الدراسي
+                outcomes: `
+                    <svg class="w-16 h-16 block" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="iconGradOutcomes5" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0d9488"/>
+                                <stop offset="100%" stop-color="#0f766e"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="11" y="11" width="42" height="42" rx="12" fill="#ccfbf1"/>
+                        <rect x="14" y="15" width="36" height="36" rx="8" fill="white" stroke="url(#iconGradOutcomes5)" stroke-width="2.5"/>
+                        <rect x="20" y="36" width="5" height="9" rx="1.5" fill="#14b8a6" stroke="#0f766e" stroke-width="1.8"/>
+                        <rect x="29.5" y="30" width="5" height="15" rx="1.5" fill="#fde047" stroke="#0f766e" stroke-width="1.8"/>
+                        <rect x="39" y="23" width="5" height="22" rx="1.5" fill="#d97706" stroke="#0f766e" stroke-width="1.8"/>
+                        <path d="M19 29L29 22L35 25L44 18" stroke="url(#iconGradOutcomes5)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M39 18H44V23" stroke="url(#iconGradOutcomes5)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                `,
+                // 6. أخصائي التوجيه الطلابي: بوصلة التوجيه والرعاية الطلابية
+                guidance: `
+                    <svg class="w-16 h-16 block" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="iconGradGuidance6" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0d9488"/>
+                                <stop offset="100%" stop-color="#0f766e"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="34" cy="34" r="22" fill="#ccfbf1"/>
+                        <circle cx="32" cy="32" r="20" fill="white" stroke="url(#iconGradGuidance6)" stroke-width="2.5"/>
+                        <circle cx="32" cy="32" r="15" stroke="#14b8a6" stroke-width="1.5" stroke-dasharray="3 3"/>
+                        <path d="M39 25L34.5 34.5L25 39L29.5 29.5L39 25Z" fill="#fde047" stroke="#0f766e" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M39 25L34.5 34.5L29.5 29.5L39 25Z" fill="#d97706"/>
+                        <circle cx="32" cy="32" r="2.2" fill="#0f766e"/>
+                    </svg>
+                `,
+                // 7. أخصائي النشاط الطلابي: كأس الإبداع والأنشطة الطلابية
+                activity: `
+                    <svg class="w-16 h-16 block" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="iconGradActivity7" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0d9488"/>
+                                <stop offset="100%" stop-color="#0f766e"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="32" cy="32" r="23" fill="#ccfbf1"/>
+                        <path d="M21 19H15C15 26 18 30 22 31" stroke="url(#iconGradActivity7)" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M43 19H49C49 26 46 30 42 31" stroke="url(#iconGradActivity7)" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M21 15H43V27C43 33.1 38.1 38 32 38C25.9 38 21 33.1 21 27V15Z" fill="white" stroke="url(#iconGradActivity7)" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M32 20L33.8 23.8L38 24.4L35 27.3L35.7 31.5L32 29.5L28.3 31.5L29 27.3L26 24.4L30.2 23.8L32 20Z" fill="#fde047" stroke="#0f766e" stroke-width="1.6" stroke-linejoin="round"/>
+                        <path d="M32 38V45" stroke="url(#iconGradActivity7)" stroke-width="2.8" stroke-linecap="round"/>
+                        <rect x="23" y="45" width="18" height="5" rx="2.5" fill="#d97706" stroke="#0f766e" stroke-width="2.2"/>
+                    </svg>
+                `,
+                // 8. مقدم خدمات دعم التميز المدرسي: وسام الجودة والتميز المؤسسي
+                excellence: `
+                    <svg class="w-16 h-16 block" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="iconGradExcellence8" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0d9488"/>
+                                <stop offset="100%" stop-color="#0f766e"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="32" cy="29" r="22" fill="#ccfbf1"/>
+                        <path d="M25 38L21 53L32 48L43 53L39 38" fill="#14b8a6" stroke="url(#iconGradExcellence8)" stroke-width="2.3" stroke-linejoin="round"/>
+                        <circle cx="32" cy="26" r="15" fill="white" stroke="url(#iconGradExcellence8)" stroke-width="2.5"/>
+                        <circle cx="32" cy="26" r="11" fill="#fef9c3" stroke="#d97706" stroke-width="1.8"/>
+                        <path d="M32 18L34.3 22.8L39.6 23.5L35.8 27.2L36.7 32.5L32 30L27.3 32.5L28.2 27.2L24.4 23.5L29.7 22.8L32 18Z" fill="#d97706" stroke="#0f766e" stroke-width="1.8" stroke-linejoin="round"/>
+                    </svg>
+                `
+            };
+            return icons[type] || icons.leader;
+        }
+
+        // دالة عرض البطاقات
+        function renderCards(items) {
+            cardsGrid.innerHTML = '';
+            counterBadge.textContent = `${items.length} ${items.length === 1 ? 'استمارة' : items.length === 2 ? 'استمارتان' : 'استمارات'}`;
+
+            if (items.length === 0) {
+                cardsGrid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            cardsGrid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            items.forEach((item) => {
+                const card = document.createElement('article');
+                card.className = 'form-card bg-white rounded-2xl p-6 flex flex-col items-center text-center relative overflow-hidden group';
+                
+                card.innerHTML = `
+                    <!-- شريط علوي ملون متدرج -->
+                    <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-l from-turquoise-700 via-turquoise-500 to-goldAccent-500"></div>
+
+                    <!-- صف الشارة وزر نسخ رابط المجلد -->
+                    <div class="w-full flex items-center justify-between mb-4">
+                        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-base font-bold bg-turquoise-50 text-turquoise-800 border border-turquoise-200/80">
+                            <span class="w-2 h-2 rounded-full bg-goldAccent-500"></span>
+                            ${item.badge}
+                        </span>
+
+                        <button 
+                            onclick="copyText('${item.driveUrl}', 'تم نسخ رابط شواهد (${item.title})')"
+                            class="p-2 rounded-lg text-slate-400 hover:text-turquoise-700 hover:bg-turquoise-50 transition cursor-pointer"
+                            title="نسخ رابط مجلد Google Drive"
+                            aria-label="نسخ رابط مجلد ${item.title}"
+                        >
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- أيقونة مخصصة لكل استمارة حسب الدور -->
+                    <div class="doc-icon-wrapper w-24 h-24 rounded-2xl bg-turquoise-50/70 border border-turquoise-100 flex items-center justify-center mb-4 shadow-inner">
+                        ${getRoleIconSVG(item.iconType)}
+                    </div>
+
+                    <!-- عنوان الاستمارة -->
+                    <h2 class="text-2xl sm:text-[26px] font-bold text-slate-800 group-hover:text-turquoise-800 transition-colors mb-5 flex-grow flex items-center justify-center leading-snug">
+                        ${item.title}
+                    </h2>
+
+                    <!-- زر الشواهد (ارتباط تشعبي لمجلد Google Drive) -->
+                    <a 
+                        href="${item.driveUrl}" 
+                        target="_blank" 
+                        rel="noopener noreferrer"
+                        class="w-full inline-flex items-center justify-center gap-2.5 py-3 px-5 rounded-xl bg-gradient-to-l from-turquoise-700 to-turquoise-600 hover:from-turquoise-800 hover:to-turquoise-700 text-white font-bold text-xl shadow-sm hover:shadow-md transition-all duration-200 active:scale-[0.98]"
+                    >
+                        <svg class="w-5 h-5 text-goldAccent-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z"></path>
+                        </svg>
+                        <span>الشواهد</span>
+                        <svg class="w-4 h-4 opacity-85 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path>
+                        </svg>
+                    </a>
+                `;
+
+                cardsGrid.appendChild(card);
+            });
+        }
+
+        // تصفية البطاقات عند البحث
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.trim().toLowerCase();
+            const filtered = formsData.filter(item => 
+                item.title.toLowerCase().includes(query) || 
+                item.badge.toLowerCase().includes(query)
+            );
+            renderCards(filtered);
+        });
+
+        function resetSearch() {
+            searchInput.value = '';
+            renderCards(formsData);
+        }
+
+        // دالة نسخ النصوص المتوافقة مع جميع المتصفحات والإطارات
+        function copyText(text, successMessage) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast(successMessage);
+            } catch (err) {
+                showToast('تعذر النسخ تلقائياً، يرجى النسخ يدوياً');
+            }
+            
+            document.body.removeChild(tempInput);
+        }
+
+        // عرض رسالة تنبيه Toast أنيقة
+        function showToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast-animate flex items-center gap-2.5 bg-turquoise-900 text-white px-5 py-3 rounded-xl shadow-xl border border-goldAccent-500/40 text-lg font-bold mb-2';
+            toast.innerHTML = `
+                <svg class="w-5 h-5 text-goldAccent-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span>${message}</span>
+            `;
+            container.innerHTML = '';
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // التهيئة الأولية عند تحميل الصفحة
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCards(formsData);
+        });
+    </script>
+</body>
+</html>
